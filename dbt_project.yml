@@ -26,3 +26,9 @@ models:
 seeds:
   tennis_pricing_latency:
     +schema: raw
+
+    heartbeat:
+      +column_types:
+        source_id: integer
+        time_created: bigint
+        value: varchar
