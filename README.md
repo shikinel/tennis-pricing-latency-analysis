@@ -2,7 +2,7 @@
 
 [![dbt CI](https://github.com/shikinel/tennis-pricing-latency-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/shikinel/tennis-pricing-latency-analysis/actions/workflows/ci.yml)
 
-A portfolio-safe, end-to-end analysis of pricing-feed latency across two anonymized tennis data platforms.
+End-to-end analysis of pricing-feed latency across two anonymized tennis data platforms using dbt, DuckDB, and Streamlit.
 
 > **Public portfolio version:** the analytical logic is adapted from a real-world business case, but all company identifiers, internal infrastructure, credentials, URLs and proprietary source records have been removed. The repository runs entirely on synthetic demo data.
 
