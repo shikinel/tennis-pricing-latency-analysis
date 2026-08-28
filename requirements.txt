@@ -1,0 +1,6 @@
+dbt-duckdb==1.10.0
+duckdb==1.4.5
+pandas==2.3.3
+plotly==6.9.0
+streamlit==1.50.0
+jupyterlab==4.5.9

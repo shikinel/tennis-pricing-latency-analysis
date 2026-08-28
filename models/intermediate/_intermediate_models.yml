@@ -1,0 +1,153 @@
+version: 2
+
+models:
+  - name: int_heartbeat_invalid_intervals
+    description: invalid platform intervals caused by heartbeat gaps longer than two seconds
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+
+      - name: platform_name
+        data_tests:
+          - not_null
+
+      - name: invalid_from
+        data_tests:
+          - not_null
+
+      - name: invalid_to
+        data_tests:
+          - not_null
+
+      - name: invalid_duration_seconds
+        data_tests:
+          - not_null
+
+  - name: int_price_records_classified
+    description: price records with data quality and duplicate flags
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+
+      - name: match_id
+        data_tests:
+          - not_null
+
+      - name: market_id
+        data_tests:
+          - not_null
+
+      - name: price_created_at
+        data_tests:
+          - not_null
+
+      - name: is_price_null
+        data_tests:
+          - not_null
+
+      - name: is_price_out_of_range
+        data_tests:
+          - not_null
+
+      - name: is_conflicting_record
+        data_tests:
+          - not_null
+
+  - name: int_prices_clean
+    description: valid deduplicated prices outside heartbeat outages
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_source')
+                field: source_id
+
+      - name: match_id
+        data_tests:
+          - not_null
+
+      - name: market_id
+        data_tests:
+          - not_null
+
+      - name: price
+        data_tests:
+          - not_null
+
+      - name: price_created_at
+        data_tests:
+          - not_null
+
+  - name: int_comparable_price_series
+    description: price series available on both platforms
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+
+      - name: market_id
+        data_tests:
+          - not_null
+
+      - name: selection_type_id
+        data_tests:
+          - not_null
+
+      - name: platform_count
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2]
+
+  - name: int_price_changes
+    description: actual price changes for comparable series
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+
+      - name: previous_price
+        data_tests:
+          - not_null
+
+      - name: new_price
+        data_tests:
+          - not_null
+
+      - name: price_changed_at
+        data_tests:
+          - not_null
+
+  - name: int_price_change_pairs
+    description: matching price changes from the legacy and new platforms
+    columns:
+      - name: legacy_platform_changed_at
+        data_tests:
+          - not_null
+
+      - name: new_platform_changed_at
+        data_tests:
+          - not_null
+
+      - name: new_platform_advantage_seconds
+        data_tests:
+          - not_null
+
+      - name: absolute_latency_seconds
+        data_tests:
+          - not_null
+
+      - name: faster_platform
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - legacy_platform
+                  - new_platform
+                  - same_time

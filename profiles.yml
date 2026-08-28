@@ -1,0 +1,8 @@
+tennis_pricing_latency:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/analytics.duckdb
+      schema: main
+      threads: 4

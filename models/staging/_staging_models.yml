@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: stg_source
+    description: Platforms supplying tennis prices
+
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: platform_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - legacy_platform
+                  - new_platform
+
+  - name: stg_competition
+    columns:
+      - name: competition_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: competition_name
+        data_tests:
+          - not_null
+
+  - name: stg_market_type
+    columns:
+      - name: market_type_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: market_type_name
+        data_tests:
+          - not_null
+
+  - name: stg_selection_type
+    columns:
+      - name: selection_type_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: selection_type_name
+        data_tests:
+          - not_null
+
+  - name: stg_price
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+
+      - name: competition_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_competition')
+                field: competition_id
+
+      - name: source_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_source')
+                field: source_id
+
+      - name: market_id
+        data_tests:
+          - not_null
+
+      - name: market_type_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_market_type')
+                field: market_type_id
+
+      - name: selection_type_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_selection_type')
+                field: selection_type_id
+
+      - name: price_created_at
+        data_tests:
+          - not_null
+
+  - name: stg_heartbeat
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null
+
+      - name: heartbeat_created_at
+        data_tests:
+          - not_null
+
+      - name: heartbeat_value
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - HEARTBEAT
+
+  - name: stg_event_states
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+
+      - name: event_state_created_at
+        data_tests:
+          - not_null

@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: mart_data_quality_summary
+    description: >
+      Dashboard-ready summary of data quality, heartbeat reliability,
+      comparable price coverage, and price-change matching coverage.
+      The model contains one row per reported metric.
+
+    columns:
+      - name: metric_order
+        description: >
+          Numeric display order used when presenting the metrics
+          in reports and dashboards.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: metric_group
+        description: >
+          Logical category of the reported metric.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - volume
+                  - price_quality
+                  - heartbeat
+                  - comparability
+                  - matching
+
+      - name: metric_name
+        description: >
+          Stable machine-readable name of the metric.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: metric_value
+        description: >
+          Numeric value of the metric. Counts, durations, and
+          percentages are stored in the same numeric column.
+        data_tests:
+          - not_null
+
+      - name: metric_unit
+        description: >
+          Unit in which the metric value is expressed.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - rows
+                  - intervals
+                  - seconds
+                  - percent
